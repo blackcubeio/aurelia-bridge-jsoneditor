@@ -1,0 +1,64 @@
+# @blackcube/aurelia-bridge-jsoneditor
+
+Aurelia 2 bridge for [JSONEditor](https://github.com/josdejong/jsoneditor): the `bleet-jsoneditor` attribute that turns
+the JSON Schema field of `blackcube/dboard` (the `SchemaEditor` widget) into a JSONEditor.
+
+The bridge holds behavior only: the markup comes from PHP, the styles from the JSONEditor CSS imported by the
+application.
+
+## Installation
+
+```bash
+npm install @blackcube/aurelia-bridge-jsoneditor jsoneditor
+```
+
+Peer dependencies: `aurelia` `^2.0.0-rc.2`, `jsoneditor` `^10.4.3`.
+
+## Configuration
+
+```typescript
+import Aurelia from 'aurelia';
+import { BleetConfiguration } from '@blackcube/aurelia-kit';
+import { JsonEditorConfiguration } from '@blackcube/aurelia-bridge-jsoneditor';
+
+const au = new Aurelia();
+au.register(BleetConfiguration, JsonEditorConfiguration);
+au.enhance({ host: document.body, component: {} });
+```
+
+The application imports the JSONEditor stylesheet (`jsoneditor/dist/jsoneditor.css`) in its own CSS. Aurelia removes
+the `bleet-jsoneditor` attribute once compiled: the styles of the application target a class of the wrapper
+(`blackcube/dboard` writes `dboard-schema-editor`), never the attribute.
+
+## `bleet-jsoneditor`
+
+Markup rendered by PHP (`blackcube/dboard`, `SchemaEditor` widget):
+
+```html
+<div bleet-jsoneditor.bind='{"language":"fr"}'>
+    <input type="hidden" id="elasticschemaform-schema" name="ElasticSchemaForm[schema]" value="{&quot;type&quot;:&quot;object&quot;}">
+    <div></div>
+</div>
+```
+
+| Element | Role |
+|---|---|
+| `:scope > input[type="hidden"]` | holds the JSON: its `value` fills the editor on attach, and receives the editor JSON on each change, so the form posts it; `disabled` makes the editor read only |
+| `:scope > div` | becomes the JSONEditor |
+| attribute value (`.bind`) | JSONEditor options, merged over the defaults |
+
+Defaults: `tree` and `text` modes, no search, no navigation bar, no sort, no transform, `en` language, and one
+template per property format of the Blackcube JSON Schemas: text, wysiwyg, route, checkbox, image, file, email,
+textarea, radios, dropdown, regexp, images, files.
+
+Behavior:
+
+- On attach, the editor is created on the div with the hidden input value as content, fully expanded.
+- On each change, the hidden input receives the editor text and dispatches a bubbling `change` event.
+- A disabled hidden input makes every node read only; nothing is written back.
+- Options bound by PHP are merged over the defaults: `{"language":"fr"}` only changes the language.
+- The editor is destroyed when the attribute detaches.
+
+## License
+
+BSD-3-Clause, see [LICENSE.md](LICENSE.md).
