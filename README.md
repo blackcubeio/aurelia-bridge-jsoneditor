@@ -36,15 +36,15 @@ Markup rendered by PHP (`blackcube/bleet`, `Bleet::jsonEditor($model, 'schema')-
 
 ```html
 <div bleet-jsoneditor.bind='{"language":"fr"}'>
-    <input type="hidden" id="elasticschemaform-schema" name="ElasticSchemaForm[schema]" value="{&quot;type&quot;:&quot;object&quot;}">
-    <div></div>
+    <input type="hidden" id="elasticschemaform-schema" name="ElasticSchemaForm[schema]" value="{&quot;type&quot;:&quot;object&quot;}" data-jsoneditor="value">
+    <div data-jsoneditor="editor"></div>
 </div>
 ```
 
 | Element | Role |
 |---|---|
-| `:scope > input[type="hidden"]` | holds the JSON: its `value` fills the editor on attach, and receives the editor JSON on each change, so the form posts it; `disabled` makes the editor read only |
-| `:scope > div` | becomes the JSONEditor |
+| `[data-jsoneditor=value]` | the hidden input holding the JSON: its `value` fills the editor on attach, and receives the editor JSON on each change, so the form posts it; `disabled` makes the editor read only |
+| `[data-jsoneditor=editor]` | becomes the JSONEditor |
 | attribute value (`.bind`) | JSONEditor options, merged over the defaults |
 
 Defaults: `tree` and `text` modes, no search, no navigation bar, no sort, no transform, `en` language, and one
@@ -53,7 +53,8 @@ textarea, radios, dropdown, regexp, images, files.
 
 Behavior:
 
-- On attach, the editor is created on the div with the hidden input value as content, fully expanded.
+- On attach, the editor is created on `[data-jsoneditor=editor]` with the value of `[data-jsoneditor=value]` as
+  content, fully expanded; without both targets, nothing happens.
 - On each change, the hidden input receives the editor text and dispatches a bubbling `change` event.
 - A disabled hidden input makes every node read only; nothing is written back.
 - Options bound by PHP are merged over the defaults: `{"language":"fr"}` only changes the language.

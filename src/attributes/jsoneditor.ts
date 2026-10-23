@@ -217,8 +217,9 @@ const defaultOptions: JSONEditorOptions = {
 };
 
 /**
- * JSONEditor on the markup rendered by Bleet::jsonEditor() (blackcube/bleet): the hidden input holds the JSON
- * posted with the form, the empty div becomes the editor. A disabled hidden input makes the editor read only.
+ * JSONEditor on the markup rendered by Bleet::jsonEditor() (blackcube/bleet): [data-jsoneditor=value] is the hidden
+ * input holding the JSON posted with the form, [data-jsoneditor=editor] the element that becomes the editor. A
+ * disabled hidden input makes the editor read only.
  * Each change of the JSON is written to the hidden input, which dispatches a bubbling change event.
  * The bound options are merged over the defaults: `{"language":"fr"}` keeps the modes and the templates.
  */
@@ -238,8 +239,8 @@ export class BleetJsoneditorCustomAttribute {
 
     public attached(): void {
         this.logger.debug('Attached');
-        this.hiddenField = this.element.querySelector(':scope > input[type="hidden"]');
-        this.editorElement = this.element.querySelector(':scope > div');
+        this.hiddenField = this.element.querySelector('[data-jsoneditor=value]');
+        this.editorElement = this.element.querySelector('[data-jsoneditor=editor]');
         if (this.hiddenField !== null && this.editorElement !== null) {
             const editorOptions: JSONEditorOptions = { ...defaultOptions, ...this.options };
             if (this.hiddenField.disabled === true) {
