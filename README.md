@@ -1,7 +1,7 @@
 # @blackcube/aurelia-bridge-jsoneditor
 
 Aurelia 2 bridge for [JSONEditor](https://github.com/josdejong/jsoneditor): the `bleet-jsoneditor` attribute that turns
-the JSON Schema field of `blackcube/dboard` (the `SchemaEditor` widget) into a JSONEditor.
+the JSON field rendered by `blackcube/bleet` (`Bleet::jsonEditor()`) into a JSONEditor.
 
 The bridge holds behavior only: the markup comes from PHP, the styles from the JSONEditor CSS imported by the
 application.
@@ -28,11 +28,11 @@ au.enhance({ host: document.body, component: {} });
 
 The application imports the JSONEditor stylesheet (`jsoneditor/dist/jsoneditor.css`) in its own CSS. Aurelia removes
 the `bleet-jsoneditor` attribute once compiled: the styles of the application target a class of the wrapper
-(`blackcube/dboard` writes `dboard-schema-editor`), never the attribute.
+(added with `addClass()`: `blackcube/dboard` adds `dboard-schema-editor`), never the attribute.
 
 ## `bleet-jsoneditor`
 
-Markup rendered by PHP (`blackcube/dboard`, `SchemaEditor` widget):
+Markup rendered by PHP (`blackcube/bleet`, `Bleet::jsonEditor($model, 'schema')->language('fr')`):
 
 ```html
 <div bleet-jsoneditor.bind='{"language":"fr"}'>
