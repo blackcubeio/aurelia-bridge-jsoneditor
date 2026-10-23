@@ -3,7 +3,7 @@ import JSONEditor, { JSONEditorOptions } from "jsoneditor";
 
 /**
  * Default editor: tree and text modes, and one template per property format of the Blackcube JSON Schemas
- * (the formats read by the Elastic field of blackcube/yii-form).
+ * (the formats read by the Elastic field of blackcube/bridge-form).
  */
 const defaultOptions: JSONEditorOptions = {
     mode: "tree",
