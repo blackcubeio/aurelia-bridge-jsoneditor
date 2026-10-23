@@ -217,7 +217,7 @@ const defaultOptions: JSONEditorOptions = {
 };
 
 /**
- * JSONEditor on the markup rendered by the PHP SchemaEditor widget (blackcube/dboard): the hidden input holds the JSON
+ * JSONEditor on the markup rendered by Bleet::jsonEditor() (blackcube/bleet): the hidden input holds the JSON
  * posted with the form, the empty div becomes the editor. A disabled hidden input makes the editor read only.
  * Each change of the JSON is written to the hidden input, which dispatches a bubbling change event.
  * The bound options are merged over the defaults: `{"language":"fr"}` keeps the modes and the templates.
