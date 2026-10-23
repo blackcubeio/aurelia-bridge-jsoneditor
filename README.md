@@ -57,7 +57,9 @@ Behavior:
   content, fully expanded; without both targets, nothing happens.
 - On each change, the hidden input receives the editor text and dispatches a bubbling `change` event.
 - A disabled hidden input makes every node read only; nothing is written back.
-- Options bound by PHP are merged over the defaults: `{"language":"fr"}` only changes the language.
+- Options bound by PHP are merged over the defaults: `{"language":"fr"}` only changes the language. `language` is
+  any locale (`fr`, `fr-FR`, `en-US`), matched to the locales JSONEditor declares (exact first, then by language:
+  `fr` and `fr-CA` give `fr-FR`, `en-US` gives `en`), English otherwise.
 - The editor is destroyed when the attribute detaches.
 
 ## License
