@@ -217,11 +217,34 @@ const defaultOptions: JSONEditorOptions = {
 };
 
 /**
+ * Locales declared by JSONEditor (jsoneditor/src/js/i18n.js), the bound language being matched exactly first,
+ * then by its language part (`fr` and `fr-CA` give `fr-FR`, `en-US` gives `en`), the default language otherwise.
+ */
+const jsoneditorLocales = ["en", "es", "zh-CN", "pt-BR", "tr", "ja", "fr-FR", "de", "ru", "ko"];
+
+function jsoneditorLocale(language: string): string {
+    const wanted = language.replace("_", "-").toLowerCase();
+    const wantedLanguage = wanted.split("-")[0];
+    let locale = "en";
+    const exact = jsoneditorLocales.find((candidate) => candidate.toLowerCase() === wanted);
+    if (exact !== undefined) {
+        locale = exact;
+    } else {
+        const sameLanguage = jsoneditorLocales.find((candidate) => candidate.split("-")[0] === wantedLanguage);
+        if (sameLanguage !== undefined) {
+            locale = sameLanguage;
+        }
+    }
+    return locale;
+}
+
+/**
  * JSONEditor on the markup rendered by Bleet::jsonEditor() (blackcube/bleet): [data-jsoneditor=value] is the hidden
  * input holding the JSON posted with the form, [data-jsoneditor=editor] the element that becomes the editor. A
  * disabled hidden input makes the editor read only.
  * Each change of the JSON is written to the hidden input, which dispatches a bubbling change event.
- * The bound options are merged over the defaults: `{"language":"fr"}` keeps the modes and the templates.
+ * The bound options are merged over the defaults: `{"language":"fr"}` keeps the modes and the templates, `language`
+ * being any locale (`fr`, `fr-FR`, `en-US`) matched to the locales JSONEditor declares, English otherwise.
  */
 @customAttribute({ name: 'bleet-jsoneditor', defaultProperty: 'options' })
 export class BleetJsoneditorCustomAttribute {
@@ -243,6 +266,7 @@ export class BleetJsoneditorCustomAttribute {
         this.editorElement = this.element.querySelector('[data-jsoneditor=editor]');
         if (this.hiddenField !== null && this.editorElement !== null) {
             const editorOptions: JSONEditorOptions = { ...defaultOptions, ...this.options };
+            editorOptions.language = jsoneditorLocale(editorOptions.language ?? "en");
             if (this.hiddenField.disabled === true) {
                 editorOptions.onEditable = () => false;
             } else {
