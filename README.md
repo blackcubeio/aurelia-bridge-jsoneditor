@@ -1,6 +1,6 @@
 # @blackcube/aurelia-bridge-jsoneditor
 
-Aurelia 2 bridge for [JSONEditor](https://github.com/josdejong/jsoneditor): the `bleet-jsoneditor` attribute that turns
+Aurelia 2 bridge for [JSONEditor](https://github.com/josdejong/jsoneditor): the `blak-jsoneditor` attribute that turns
 the JSON field rendered by `blackcube/bleet` (`Bleet::jsonEditor()`) into a JSONEditor.
 
 The bridge holds behavior only: the markup comes from PHP, the styles from the JSONEditor CSS imported by the
@@ -18,24 +18,24 @@ Peer dependencies: `aurelia` `^2.0.0-rc.2`, `jsoneditor` `^10.4.3`.
 
 ```typescript
 import Aurelia from 'aurelia';
-import { BleetConfiguration } from '@blackcube/aurelia-kit';
+import { BlakConfiguration } from '@blackcube/aurelia-kit';
 import { JsonEditorConfiguration } from '@blackcube/aurelia-bridge-jsoneditor';
 
 const au = new Aurelia();
-au.register(BleetConfiguration, JsonEditorConfiguration);
+au.register(BlakConfiguration, JsonEditorConfiguration);
 au.enhance({ host: document.body, component: {} });
 ```
 
 The application imports the JSONEditor stylesheet (`jsoneditor/dist/jsoneditor.css`) in its own CSS. Aurelia removes
-the `bleet-jsoneditor` attribute once compiled: the styles of the application target a class of the wrapper
+the `blak-jsoneditor` attribute once compiled: the styles of the application target a class of the wrapper
 (added with `addClass()`: `blackcube/dboard` adds `dboard-schema-editor`), never the attribute.
 
-## `bleet-jsoneditor`
+## `blak-jsoneditor`
 
 Markup rendered by PHP (`blackcube/bleet`, `Bleet::jsonEditor($model, 'schema')->language('fr')`):
 
 ```html
-<div bleet-jsoneditor.bind='{"language":"fr"}'>
+<div blak-jsoneditor.bind='{"language":"fr"}'>
     <input type="hidden" id="elasticschemaform-schema" name="ElasticSchemaForm[schema]" value="{&quot;type&quot;:&quot;object&quot;}" data-jsoneditor="value">
     <div data-jsoneditor="editor"></div>
 </div>

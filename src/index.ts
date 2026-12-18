@@ -1,12 +1,12 @@
 import { IContainer, IRegistry } from 'aurelia';
-import { BleetJsoneditorCustomAttribute } from './attributes/jsoneditor';
+import { BlakJsoneditorCustomAttribute } from './attributes/jsoneditor';
 
 export {
-    BleetJsoneditorCustomAttribute
+    BlakJsoneditorCustomAttribute
 };
 
 export const JsonEditorConfiguration = {
     register(container: IContainer) {
-        return container.register(BleetJsoneditorCustomAttribute as unknown as IRegistry);
+        return container.register(BlakJsoneditorCustomAttribute as unknown as IRegistry);
     }
 };
