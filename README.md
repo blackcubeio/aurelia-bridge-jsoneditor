@@ -45,6 +45,13 @@ writes the JSON back to that field, which dispatches a bubbling `change`; a disa
 bound by PHP are merged over the defaults (tree and text modes, the templates of the Blackcube JSON Schemas). See
 [docs/blak-jsoneditor.md](docs/blak-jsoneditor.md).
 
+## Related packages
+
+| Package | |
+|---|---|
+| [`blackcube/bleet`](https://packagist.org/packages/blackcube/bleet) ([GitHub](https://github.com/blackcubeio/bleet)) | PHP: renders the JSON field (`Bleet::jsonEditor()`), the markup of `blak-jsoneditor` |
+| [`@blackcube/aurelia-kit`](https://www.npmjs.com/package/@blackcube/aurelia-kit) | the kit of the application: `BlakConfiguration`, the `blak-*` attributes, the channels, the toaster |
+
 ## Tests
 
 `npm test`: Vitest in Chromium (Playwright), the markup of the contract with the real JSONEditor and the real
