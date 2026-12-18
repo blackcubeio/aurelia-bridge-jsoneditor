@@ -16,7 +16,7 @@ stylesheet, imported by the application.
 | Attribute | `blak-jsoneditor`, default property `options` (`src/attributes/jsoneditor.ts:249`) |
 | Bindables | `options: JSONEditorOptions = {}`, merged over `defaultOptions` (`:255`, `:268`, `:8-217`) |
 | Locales | en, es, zh-CN, pt-BR, tr, ja, fr-FR, de, ru, ko (`:223`), matched by `jsoneditorLocale()` (`:225-239`) |
-| Requires | peers `aurelia` `^2.0.0-rc.2`, `jsoneditor` `^10.4.3` (`package.json:32-35`) |
+| Requires | peers `aurelia` `^2.0.0-rc.2`, `jsoneditor` `^10.4.3` (`package.json:43-46`) |
 | Server side | `blackcube/bleet` (`Bleet::jsonEditor()`) renders the markup and the options |
 | License | BSD-3-Clause |
 
