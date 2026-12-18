@@ -246,8 +246,8 @@ function jsoneditorLocale(language: string): string {
  * The bound options are merged over the defaults: `{"language":"fr"}` keeps the modes and the templates, `language`
  * being any locale (`fr`, `fr-FR`, `en-US`) matched to the locales JSONEditor declares, English otherwise.
  */
-@customAttribute({ name: 'bleet-jsoneditor', defaultProperty: 'options' })
-export class BleetJsoneditorCustomAttribute {
+@customAttribute({ name: 'blak-jsoneditor', defaultProperty: 'options' })
+export class BlakJsoneditorCustomAttribute {
     private hiddenField: HTMLInputElement | null = null;
     private editorElement: HTMLElement | null = null;
     private jsonEditor?: JSONEditor;
@@ -255,7 +255,7 @@ export class BleetJsoneditorCustomAttribute {
     @bindable() public options: JSONEditorOptions = {};
 
     public constructor(
-        private readonly logger: ILogger = resolve(ILogger).scopeTo('bleet-jsoneditor'),
+        private readonly logger: ILogger = resolve(ILogger).scopeTo('blak-jsoneditor'),
         private readonly element: HTMLElement = resolve(INode) as HTMLElement,
     ) {
     }
