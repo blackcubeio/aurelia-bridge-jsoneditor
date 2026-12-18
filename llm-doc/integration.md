@@ -13,7 +13,7 @@
 npm install @blackcube/aurelia-bridge-jsoneditor jsoneditor
 ```
 
-Peers: `aurelia` `^2.0.0-rc.2`, `jsoneditor` `^10.4.3` (`package.json:32-35`).
+Peers: `aurelia` `^2.0.0-rc.2`, `jsoneditor` `^10.4.3` (`package.json:43-46`).
 
 ## Configuration
 
